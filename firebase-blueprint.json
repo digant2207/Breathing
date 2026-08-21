@@ -1,0 +1,96 @@
+{
+  "entities": {
+    "activity": {
+      "title": "SharedActivity",
+      "description": "A mindful breathing session completed by a user in the group.",
+      "type": "object",
+      "properties": {
+        "userEmail": {
+          "type": "string",
+          "description": "Email address of the user who completed the session."
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Duration of the session in seconds."
+        },
+        "totalBreathsTaken": {
+          "type": "integer",
+          "description": "Total number of breaths taken in the session."
+        },
+        "intensity": {
+          "type": "string",
+          "description": "Breath intensity level (e.g. low, medium, high)."
+        },
+        "hrBefore": {
+          "type": "integer",
+          "description": "Heart rate before starting the session (BPM)."
+        },
+        "hrAfter": {
+          "type": "integer",
+          "description": "Heart rate after completing the session (BPM)."
+        },
+        "hrvBefore": {
+          "type": "integer",
+          "description": "Heart rate variability before starting (ms)."
+        },
+        "hrvAfter": {
+          "type": "integer",
+          "description": "Heart rate variability after completing (ms)."
+        },
+        "breathingPace": {
+          "type": "number",
+          "description": "Calculated breathing pace in breaths per minute."
+        },
+        "breathingType": {
+          "type": "string",
+          "description": "The specific breathing preset or customized technique."
+        }
+      },
+      "required": [
+        "userEmail",
+        "durationSec",
+        "totalBreathsTaken",
+        "intensity",
+        "hrBefore",
+        "hrAfter",
+        "hrvBefore",
+        "hrvAfter",
+        "breathingPace",
+        "breathingType"
+      ]
+    },
+    "user": {
+      "title": "CircleUser",
+      "description": "A registered user in the Friends Breathing network.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "User email address in lowercase."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the user ('approved' or 'pending')."
+        },
+        "requestedAt": {
+          "type": "string",
+          "description": "Timestamp when the user requested access."
+        }
+      },
+      "required": [
+        "email",
+        "status"
+      ]
+    }
+  },
+  "firestore": {
+    "/activities/{activityId}": {
+      "schema": "activity",
+      "description": "Collection of synchronized mindful breathing sessions."
+    },
+    "/users/{email}": {
+      "schema": "user",
+      "description": "Collection of registered users and their access status."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --color-primary: #769383; /* Sage Green */
+  --color-primary-dark: #1d4d4f; /* Deep Teal */
+  --color-secondary: #1d4d4f; /* Deep Teal */
+  --color-accent: #386668; /* Light Teal */
+
+  /* Override tailwind teal to match the custom primary #769383 */
+  --color-teal-50: #f4f7f5;
+  --color-teal-100: #e3ebe6;
+  --color-teal-200: #cbd9d0;
+  --color-teal-300: #afc2b7;
+  --color-teal-400: #769383; /* Sage Green */
+  --color-teal-500: #577363;
+  --color-teal-600: #42584c;
+  --color-teal-700: #33443a;
+  --color-teal-800: #26332c;
+  --color-teal-850: #1d2721;
+  --color-teal-900: #17201b;
+  --color-teal-950: #0c110e;
+
+  /* Override tailwind indigo to match the custom secondary #1d4d4f */
+  --color-indigo-50: #f2f7f7;
+  --color-indigo-100: #dae7e8;
+  --color-indigo-200: #b8d4d6;
+  --color-indigo-300: #8eb7ba;
+  --color-indigo-400: #386668;
+  --color-indigo-500: #1d4d4f; /* Deep Teal */
+  --color-indigo-600: #183e40;
+  --color-indigo-700: #133132;
+  --color-indigo-800: #0e2425;
+  --color-indigo-850: #0a1b1c;
+  --color-indigo-900: #091718;
+  --color-indigo-950: #040a0b;
+
+  /* Override tailwind emerald to match custom primary #769383 */
+  --color-emerald-50: #f4f7f5;
+  --color-emerald-100: #e3ebe6;
+  --color-emerald-200: #cbd9d0;
+  --color-emerald-300: #afc2b7;
+  --color-emerald-400: #769383; /* Sage Green */
+  --color-emerald-500: #577363;
+  --color-emerald-600: #42584c;
+  --color-emerald-700: #33443a;
+  --color-emerald-800: #26332c;
+  --color-emerald-900: #17201b;
+  --color-emerald-950: #0c110e;
+}
+
+@layer base {
+  body {
+    background-color: #06090e; /* Zen Slate depth */
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom visual ripple effects for the breath bubble */
+@keyframes breathe-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(118, 147, 131, 0.2);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(118, 147, 131, 0.4);
+  }
+}
+
+.breathing-glow {
+  animation: breathe-pulse 8s ease-in-out infinite;
+}
+

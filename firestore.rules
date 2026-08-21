@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default Deny All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'digant73@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Collection: users
+    match /users/{email} {
+      // Validate user record shape
+      function isValidUser(data) {
+        return data.keys().hasAll(['email', 'status']) &&
+          (data.keys().size() == 2 || (data.keys().size() == 3 && data.keys().hasAll(['email', 'status', 'requestedAt']))) &&
+          data.email is string && data.email.size() <= 100 &&
+          data.status is string && (data.status == 'approved' || data.status == 'pending');
+      }
+
+      // Read access: admin can read all, normal user can only get their own profile
+      allow get: if isSignedIn() && (request.auth.token.email == email || isAdmin());
+      allow list: if isAdmin();
+
+      // Create: standard user can register as pending, admin can register directly
+      allow create: if isSignedIn() && isEmailVerified() && isValidId(email) && isValidUser(incoming()) && (
+        (request.auth.token.email == email && incoming().status == 'pending') ||
+        isAdmin()
+      );
+
+      // Update: only admin can modify status (e.g. approve)
+      allow update: if isAdmin() && isValidUser(incoming());
+
+      // Delete: only admin can delete
+      allow delete: if isAdmin();
+    }
+
+    // Collection: activities
+    match /activities/{activityId} {
+      // Validate activity record shape
+      function isValidActivity(data) {
+        return data.keys().hasAll([
+          'userEmail', 'durationSec', 'totalBreathsTaken', 'intensity',
+          'hrBefore', 'hrAfter', 'hrvBefore', 'hrvAfter', 'breathingPace', 'breathingType'
+        ]) &&
+        data.userEmail is string && data.userEmail.size() <= 100 &&
+        data.durationSec is int && data.durationSec > 0 && data.durationSec <= 86400 &&
+        data.totalBreathsTaken is int && data.totalBreathsTaken >= 0 && data.totalBreathsTaken <= 10000 &&
+        data.intensity is string && (data.intensity == 'low' || data.intensity == 'medium' || data.intensity == 'high') &&
+        data.hrBefore is int && data.hrBefore > 0 && data.hrBefore < 300 &&
+        data.hrAfter is int && data.hrAfter > 0 && data.hrAfter < 300 &&
+        data.hrvBefore is int && data.hrvBefore >= 0 && data.hrvBefore < 500 &&
+        data.hrvAfter is int && data.hrvAfter >= 0 && data.hrvAfter < 500 &&
+        (data.breathingPace is int || data.breathingPace is float || data.breathingPace is number) &&
+        data.breathingType is string && data.breathingType.size() <= 50 &&
+        (!data.keys().hasAny(['notes']) || (data.notes is string && data.notes.size() <= 1000)) &&
+        (!data.keys().hasAny(['mood']) || (data.mood is string && data.mood.size() <= 50));
+      }
+
+      // Read: admin can read all, normal user can only read their own activities
+      allow get: if isSignedIn() && (existing().userEmail == request.auth.token.email || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userEmail == request.auth.token.email || isAdmin());
+
+      // Create: standard user can save their own activity
+      allow create: if isSignedIn() && isEmailVerified() && isValidId(activityId) && 
+        incoming().userEmail == request.auth.token.email && isValidActivity(incoming());
+
+      // Update: standard user can only edit notes and mood on their own activity
+      allow update: if isSignedIn() && isEmailVerified() && existing().userEmail == request.auth.token.email &&
+        isValidActivity(incoming()) && incoming().diff(existing()).affectedKeys().hasOnly(['notes', 'mood']);
+
+      // Delete: owners can delete their own activity
+      allow delete: if isSignedIn() && isEmailVerified() && existing().userEmail == request.auth.token.email;
+    }
+  }
+}

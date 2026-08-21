@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Breathing Exercise",
+  "description": "A customizable and guided breathing exercise application with synthesized soundscapes, minimal chime notifications, simulated haptic guides, and screen wake lock for iOS devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

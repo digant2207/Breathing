@@ -1,0 +1,24 @@
+{
+  "name": "Zen Breathing - Kundalini Energy",
+  "short_name": "Zen Breath",
+  "description": "Mindful Zen Breathing & Kundalini Soundscape Progressive Web App",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05070f",
+  "theme_color": "#090d1a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/kundalini_icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
