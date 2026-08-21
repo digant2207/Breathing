@@ -1,10 +1,10 @@
-const CACHE_NAME = 'zen-breathing-kundalini-v1';
+const CACHE_NAME = 'zen-breathing-kundalini-v2';
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/kundalini_icon.jpg',
-  '/apple-touch-icon.jpg',
-  '/manifest.webmanifest'
+  './',
+  './index.html',
+  './kundalini_icon.jpg',
+  './apple-touch-icon.jpg',
+  './manifest.webmanifest'
 ];
 
 self.addEventListener('install', (event) => {
@@ -44,7 +44,7 @@ self.addEventListener('fetch', (event) => {
           .catch(() => {});
         return cachedResponse;
       }
-      return fetch(event.request).catch(() => caches.match('/index.html'));
+      return fetch(event.request).catch(() => caches.match('./index.html'));
     })
   );
 });
