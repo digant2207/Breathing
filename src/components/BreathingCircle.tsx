@@ -470,7 +470,7 @@ export const BreathingCircle: React.FC<BreathingCircleProps> = ({
 
           {/* BASE LAYER: Lotus Bloom Line-Art Outline (100% Visible & Clear) */}
           <img
-            src="/sacred_gold_lotus.jpg"
+            src={`${import.meta.env.BASE_URL}sacred_gold_lotus.jpg`}
             alt="Light Pink Lotus Line Art"
             className="w-full h-full object-contain pointer-events-none transition-all duration-300"
             style={{
@@ -483,7 +483,7 @@ export const BreathingCircle: React.FC<BreathingCircleProps> = ({
 
           {/* COLOR LAYER: Light Pink Lotus Bloom (Fills in on Inhale, Fades on Exhale) */}
           <img
-            src="/sacred_gold_lotus.jpg"
+            src={`${import.meta.env.BASE_URL}sacred_gold_lotus.jpg`}
             alt="Light Pink Lotus Bloom"
             className="absolute inset-0 w-full h-full object-contain pointer-events-none transition-all duration-300"
             style={{

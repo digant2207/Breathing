@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Zen Breathing &amp; Spiritual Sound</title>
     <!-- Kundalini Energy App Icon & iPhone Touch Icon -->
-    <link rel="icon" type="image/jpeg" href="/kundalini_icon.jpg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.jpg" />
+    <link rel="icon" type="image/jpeg" href="kundalini_icon.jpg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.jpg" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#090d1a" />
   </head>
   <body>
@@ -18,7 +18,7 @@
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
       }
     </script>
