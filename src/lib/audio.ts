@@ -111,6 +111,11 @@ export class AudioEngine {
       this.ctx.resume();
     }
 
+    // Keep background soundtrack 100% continuous & unbroken if already playing
+    if (this.currentAmbientType === type && this.currentIntensity === intensity && this.ambientSource) {
+      return;
+    }
+
     // Stop current ambient sound first with a quick slide
     this.stopAmbient(0.3);
 
